@@ -51,6 +51,7 @@ const messages = {
     // languages/
     "故事": "Story",
     "句子": "Sentence",
+    "碩士論文": "MA Thesis",
     "語法書": "Grammar Book",
     "詞類專書": "Word Class",
     "長度": "Recorded",
@@ -95,6 +96,7 @@ const messages = {
     // languages/
     "故事": "故事",
     "句子": "句子",
+    "碩士論文": "碩士論文",
     "語法書": "語法書",
     "詞類專書": "詞類專書",
     "長度": "長度",

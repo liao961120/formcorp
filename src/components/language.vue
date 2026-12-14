@@ -102,7 +102,7 @@
               :title="$t('故事')"
               :texttype="'Story'"
               :btnColor="'info'"
-              :meta="content.text.filter((elem) => elem.type != 'Sentence' & elem.type != 'GrammarBook')"
+              :meta="content.text.filter((elem) => elem.type != 'Sentence' & elem.type != 'GrammarBook' & elem.type != 'MASentence' & elem.type != 'WordClass')"
               :language="lang"
             ></TextInfo>
 
@@ -120,12 +120,21 @@
             <span class="mx-1"></span>
 
             <TextInfo
+              :title="$t('碩士論文')"
+              :texttype="'MASentence'"
+              :btnColor="'lime darken-4'"
+              :meta="content.text.filter((elem) => elem.type == 'MASentence')"
+              :language="lang"
+            ></TextInfo>
+
+            <!-- <TextInfo
               :title="$t('詞類專書')"
               :texttype="'WordClass'"
               :btnColor="'lime darken-4'"
               :meta="content.text.filter((elem) => elem.type == 'WordClass')"
               :language="lang"
-            ></TextInfo>
+            ></TextInfo> -->
+
             <!-- <v-btn 
               small
               color="warning lighten-1`"

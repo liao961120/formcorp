@@ -72,6 +72,13 @@
                       {{ text[k] }}
                     </router-link>
 
+                    <router-link v-else-if="texttype == 'MASentence'" :to="{name: 'LongText', 
+                    params: { id: `thesis/${text.file}` }, 
+                    hash: '#'}"
+                    class="router-link">
+                      {{ text[k] }}
+                    </router-link>
+
                     <!-- Add another condition to where text.file.endsWith('/A1') (基本詞彙) -->
 
                     <router-link v-else-if="texttype == 'GrammarBook'" :to="{name: 'LongText', 
@@ -81,6 +88,7 @@
                       <!-- {{ formatGrammarBookCh3(text[k]) }} -->
                       {{ text[k] }}
                     </router-link>
+                    
                     <span v-if="texttype == 'GrammarBook' && text.file.endsWith('/03')"
                       class="grey--text text--darken-1 text-caption pl-1 mx-0">
                       {{ suffixGrammarBookCh3() }}
