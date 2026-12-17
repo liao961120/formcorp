@@ -5,18 +5,24 @@
           <v-card-title>
               <b v-if="$i18n.locale == 'tw'">{{ langInfo[lang].name }}</b>
               <b v-else>
-                {{ lang.split("_")[0] }}
-                <template v-if="lang.split('_')[0] != lang.split('_')[1]">({{ lang.split("_")[1] }})</template>
+                <template v-if="'nameEn' in langInfo[lang]">{{ langInfo[lang].nameEn }}</template>
+                <template v-else>
+                  {{ lang.split("_")[0] }}
+                  <template v-if="lang.split('_')[0] != lang.split('_')[1]">({{ lang.split("_")[1] }})</template>
+                </template>
               </b>
           </v-card-title>
+          <!-- English subtitle for Chinese mode -->
           <v-card-subtitle>
             <template v-if="$i18n.locale == 'tw'">
-              {{ lang.split("_")[0] }}
-              <template v-if="lang.split('_')[0] != lang.split('_')[1]">({{ lang.split("_")[1] }})</template>
+              <template v-if="'nameEn' in langInfo[lang]">{{ langInfo[lang].nameEn }}</template>
+              <template v-else>
+                {{ lang.split("_")[0] }}
+                <template v-if="lang.split('_')[0] != lang.split('_')[1]">({{ lang.split("_")[1] }})</template>
+              </template>
             </template>
-            <template v-else>
-              {{ langInfo[lang].name }}
-            </template>
+            <!-- Chinese subtilte for English mode-->
+            <template v-else>{{ langInfo[lang].name }}</template>
           </v-card-subtitle>
 
           <v-img
@@ -232,6 +238,22 @@ export default {
           name: "卡那卡那富語",
           bookURL: "http://ilrdc.tw/grammar/index.php?l=15&p=2",
           ref: "宋麗梅。2018。《卡那卡那富語語法概論》，台灣南島語言叢書16。新北市：原住民族委員會。",
+          },
+        Puyuma_Kasavakan: {
+          name: "卑南語 (Kasavakan)",
+          bookURL: "",
+          ref: "",
+          },
+        Paiwan_Paiwan: {
+          name: "排灣語",
+          bookURL: "",
+          ref: "",
+          },
+        Hlaalua_Hlaalua: {
+          name: "拉阿魯哇語",
+          nameEn: "Hla’alua",
+          bookURL: "",
+          ref: "",
           },
       },
     };
